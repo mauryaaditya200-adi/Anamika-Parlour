@@ -6,7 +6,7 @@
 // CONFIGURATION: Replace with your parlour's WhatsApp number (with country code, no '+')
 // Example for India: "919876543210"
 // =========================================================================
-const PARLOUR_WHATSAPP_NUMBER = "91XXXXXXXXXX";
+const PARLOUR_WHATSAPP_NUMBER = "918174069441";
 
 document.addEventListener("DOMContentLoaded", () => {
   // Set current year in footer
