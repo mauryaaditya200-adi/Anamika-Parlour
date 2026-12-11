@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Appointment – Anamika Ladies Parlour</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Shared & Appointment Styles -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="appointment.css" />
+</head>
+<body class="appointment-page">
+
+  <!-- Decorative Floating Orbs -->
+  <div class="floating-orb orb-1" aria-hidden="true"></div>
+  <div class="floating-orb orb-2" aria-hidden="true"></div>
+
+  <!-- ================= NAVIGATION BAR ================= -->
+  <header class="navbar scrolled" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <span class="logo-icon"><i class="fa-solid fa-spa"></i></span>
+        <div class="logo-text">
+          <span class="brand-name">Anamika</span>
+          <span class="brand-sub">Ladies Parlour</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li><a href="index.html#home" class="nav-link">Home</a></li>
+          <li><a href="index.html#about" class="nav-link">About</a></li>
+          <li><a href="index.html#services" class="nav-link">Services</a></li>
+          <li><a href="index.html#gallery" class="nav-link">Gallery</a></li>
+          <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <a href="index.html" class="btn btn-outline nav-cta">
+          <i class="fa-solid fa-arrow-left"></i> Back to Home
+        </a>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= APPOINTMENT HERO HEADER ================= -->
+  <section class="booking-hero">
+    <div class="container booking-hero-content">
+      <span class="section-tag">Reserve Your Slot</span>
+      <h1>Book Your Beauty Appointment</h1>
+      <p>
+        Fill in your preferred service, date, and time below. Clicking submit will prepare your booking request to send directly to our team on WhatsApp.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= BOOKING FORM SECTION ================= -->
+  <main class="booking-section">
+    <div class="container booking-grid">
+
+      <!-- Left: Appointment Form Card -->
+      <div class="booking-card">
+        <div class="booking-card-header">
+          <h2>Appointment Details</h2>
+          <p>Fields marked with <span class="required-star">*</span> are required.</p>
+        </div>
+
+        <form id="appointmentForm" novalidate>
+          <!-- Full Name -->
+          <div class="form-group">
+            <label for="fullName">Full Name <span class="required-star">*</span></label>
+            <div class="input-wrapper">
+              <i class="fa-regular fa-user input-icon"></i>
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                placeholder="Enter your full name"
+                autocomplete="name"
+                required
+              />
+            </div>
+            <span class="error-message" id="fullNameError" role="alert"></span>
+          </div>
+
+          <!-- Mobile Number -->
+          <div class="form-group">
+            <label for="mobileNumber">Mobile Number (WhatsApp) <span class="required-star">*</span></label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-mobile-screen-button input-icon"></i>
+              <input
+                type="tel"
+                id="mobileNumber"
+                name="mobileNumber"
+                placeholder="e.g., 9876543210"
+                autocomplete="tel"
+                maxlength="15"
+                required
+              />
+            </div>
+            <span class="error-message" id="mobileNumberError" role="alert"></span>
+          </div>
+
+          <!-- Select Service -->
+          <div class="form-group">
+            <label for="serviceSelect">Select Service <span class="required-star">*</span></label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-wand-magic-sparkles input-icon"></i>
+              <select id="serviceSelect" name="serviceSelect" required>
+                <option value="">-- Choose a Beauty Service --</option>
+                <option value="Haircut & Styling">Haircut &amp; Styling</option>
+                <option value="Bridal Makeup">Bridal Makeup</option>
+                <option value="Party Makeup">Party Makeup</option>
+                <option value="Hair Spa & Hair Care">Hair Spa &amp; Hair Care</option>
+                <option value="Facial & Skincare">Facial &amp; Skincare</option>
+                <option value="Beauty & Grooming">Beauty &amp; Grooming</option>
+                <option value="Bridal / Pre-Bridal Package">Bridal / Pre-Bridal Package</option>
+              </select>
+            </div>
+            <span class="error-message" id="serviceSelectError" role="alert"></span>
+          </div>
+
+          <!-- Date & Time Row -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="appointmentDate">Preferred Appointment Date <span class="required-star">*</span></label>
+              <div class="input-wrapper">
+                <i class="fa-regular fa-calendar input-icon"></i>
+                <input
+                  type="date"
+                  id="appointmentDate"
+                  name="appointmentDate"
+                  required
+                />
+              </div>
+              <span class="error-message" id="appointmentDateError" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="appointmentTime">Preferred Appointment Time <span class="required-star">*</span></label>
+              <div class="input-wrapper">
+                <i class="fa-regular fa-clock input-icon"></i>
+                <select id="appointmentTime" name="appointmentTime" required>
+                  <option value="">-- Select Time Slot --</option>
+                  <option value="10:00 AM">10:00 AM</option>
+                  <option value="11:00 AM">11:00 AM</option>
+                  <option value="12:00 PM">12:00 PM</option>
+                  <option value="01:00 PM">01:00 PM</option>
+                  <option value="02:00 PM">02:00 PM</option>
+                  <option value="03:00 PM">03:00 PM</option>
+                  <option value="04:00 PM">04:00 PM</option>
+                  <option value="05:00 PM">05:00 PM</option>
+                  <option value="06:00 PM">06:00 PM</option>
+                  <option value="07:00 PM">07:00 PM</option>
+                </select>
+              </div>
+              <span class="error-message" id="appointmentTimeError" role="alert"></span>
+            </div>
+          </div>
+
+          <!-- Occasion (Optional) -->
+          <div class="form-group">
+            <label for="occasion">Occasion <span class="optional-tag">(Optional)</span></label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-champagne-glasses input-icon"></i>
+              <input
+                type="text"
+                id="occasion"
+                name="occasion"
+                placeholder="e.g., Wedding, Engagement, Reception, Birthday, Routine Care"
+              />
+            </div>
+          </div>
+
+          <!-- Additional Requirements (Optional) -->
+          <div class="form-group">
+            <label for="requirements">Additional Requirements <span class="optional-tag">(Optional)</span></label>
+            <div class="input-wrapper textarea-wrapper">
+              <i class="fa-regular fa-comment-dots input-icon"></i>
+              <textarea
+                id="requirements"
+                name="requirements"
+                rows="3"
+                placeholder="Any skin sensitivity, hair length details, or specific styling notes..."
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Confirmation Disclaimer Notice -->
+          <div class="confirmation-notice">
+            <i class="fa-brands fa-whatsapp"></i>
+            <p>Your appointment request will be confirmed by our team on WhatsApp.</p>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn btn-whatsapp btn-submit">
+            <i class="fa-brands fa-whatsapp"></i> Submit Appointment via WhatsApp
+          </button>
+        </form>
+
+        <!-- Post-Submit Status Box (Hidden until valid submit) -->
+        <div class="submission-status" id="submissionStatus" hidden>
+          <div class="status-icon"><i class="fa-solid fa-paper-plane"></i></div>
+          <h3>Opening WhatsApp to Send Request...</h3>
+          <p>
+            Your appointment request will be confirmed by our team on WhatsApp. Please tap <strong>Send</strong> in WhatsApp to complete your request.
+          </p>
+          <a href="#" id="fallbackWhatsappLink" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Open WhatsApp Again <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Studio Info Sidebar -->
+      <aside class="booking-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-img">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" alt="Anamika Ladies Parlour Makeup Session" />
+          </div>
+          <div class="sidebar-body">
+            <h3>How Booking Works</h3>
+            <ul class="steps-list">
+              <li>
+                <span class="step-num">1</span>
+                <div>
+                  <strong>Fill Your Details</strong>
+                  <p>Choose your desired beauty service, date, and preferred time slot.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div>
+                  <strong>Send via WhatsApp</strong>
+                  <p>Your formatted request opens automatically in WhatsApp ready to send.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div>
+                  <strong>Receive Confirmation</strong>
+                  <p>Our studio coordinator verifies slot availability and confirms with you on WhatsApp.</p>
+                </div>
+              </li>
+            </ul>
+
+            <hr class="sidebar-divider" />
+
+            <div class="sidebar-contact">
+              <!-- CUSTOMIZE: Update studio hours, phone & address -->
+              <p><i class="fa-regular fa-clock"></i> <strong>Hours:</strong> 10:00 AM – 8:00 PM (Daily)</p>
+              <p><i class="fa-solid fa-phone"></i> <strong>Phone:</strong> +91 98765 43210</p>
+              <p><i class="fa-solid fa-location-dot"></i> <strong>Address:</strong> Main Market Road, Near City Plaza</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-bottom-simple">
+      <p>&copy; <span id="current-year"></span> Anamika Ladies Parlour – Hair &amp; Makeup Studio. All Rights Reserved.</p>
+      <a href="index.html" class="footer-back-link"><i class="fa-solid fa-arrow-left"></i> Return to Homepage</a>
+    </div>
+  </footer>
+
+  <script src="appointment.js"></script>
+</body>
+</html>
